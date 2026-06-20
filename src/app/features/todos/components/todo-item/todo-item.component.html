@@ -1,0 +1,26 @@
+<div
+  class="flex justify-between items-center border p-3 rounded"
+>
+
+  <div>
+    <input
+      type="checkbox"
+      [checked]="todo.completed"
+      (change)="toggle.emit(todo.id)"
+    />
+
+    <span
+      [class.line-through]="todo.completed"
+      class="ml-2"
+    >
+      {{ todo.title }}
+    </span>
+  </div>
+
+  <app-ui-button
+    label="Delete"
+    variant="danger"
+    (clicked)="remove.emit(todo.id)"
+  />
+
+</div>

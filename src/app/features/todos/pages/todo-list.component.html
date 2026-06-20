@@ -1,0 +1,62 @@
+<div
+  class="
+    max-w-2xl
+    mx-auto
+    mt-10
+  "
+>
+
+  <h1
+    class="
+      text-2xl
+      font-bold
+      mb-4
+    "
+  >
+    Todo App
+  </h1>
+
+  <div
+    class="
+      flex
+      gap-2
+      mb-4
+    "
+  >
+
+    <app-ui-input
+      [control]="titleControl"
+      placeholder="Input todo..."
+    />
+
+    <app-ui-button
+      label="Add"
+      variant="success"
+      (clicked)="addTodo()"
+    />
+
+  </div>
+
+  <div
+    class="space-y-3"
+  >
+
+    @for (todo of todos; track todo.id) {
+      <div>
+        <app-todo-item
+          [todo]="todo"
+          (toggle)="toggle($event)"
+          (remove)="remove($event)"
+        />
+      </div>
+    }
+
+    @if (todos.length === 0) {
+      <app-ui-empty-state
+        message="Belum ada todo"
+      />
+    }
+
+  </div>
+
+</div>
